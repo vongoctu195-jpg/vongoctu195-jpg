@@ -1118,7 +1118,11 @@ window.sendForm = async (form, subject, body, replyTo) => {
   // Approved reviews only, newest first. Keep the patient's own words; no surnames, no contact details.
   // { s: 5, name: 'Chị H., 52 tuổi', svc: 'face', date: '10/2026', text: '...', reply: { vi: '...', en: '...' } }
   // svc: face | eye | fat | ns | other. Escape apostrophes as \' inside the quotes.
-  const REVIEWS = [];
+  const REVIEWS = [
+    { s: 5, name: 'Chocopie', svc: 'ns', date: '2024', text: {
+      vi: 'Mình cũng là một bác sĩ, bạn học của bác sĩ Tú, được bs Tú tư vấn làm đẹp, tiêm botox, meso một thời gian, nay mặt mình thon gọn hơn, da đỡ nhăn nheo, sáng đẹp. Giờ mình tự tin với ngoại hình hiện tại. Cảm giác như những thứ xung quanh cũng tốt đẹp hơn. Nên mình luôn tin tưởng vào tay nghề và sự tận tâm của bs Tú. Hẹn sẽ đi theo bs Tú dài dài ^_^',
+      en: 'I am a doctor too, and Dr Tú\'s former classmate. She advised me on my beauty care, and after a period of Botox and meso my face is slimmer, my skin less wrinkled and brighter. I feel confident in how I look now, and somehow everything around me feels better too. That is why I always trust Dr Tú\'s skill and dedication. I will be sticking with her for a long time ^_^' } }
+  ];
   const SVC = { face: ['Căng da mặt', 'Facelift'], eye: ['Trẻ hoá vùng mắt', 'Eyelid rejuvenation'], fat: ['Cấy mỡ tự thân', 'Facial fat grafting'], ns: ['Không phẫu thuật', 'Non-surgical'], other: ['Điều trị khác', 'Other treatment'] };
   const list = sec.querySelector('.rv-list'), more = sec.querySelector('.rv-more'), sum = sec.querySelector('.rv-sum'), empty = sec.querySelector('.rv-empty');
   let open = false;
@@ -1134,7 +1138,7 @@ window.sendForm = async (form, subject, body, replyTo) => {
     }
     if (list) list.innerHTML = REVIEWS.slice(0, open ? n : 3).map(r =>
       '<article class="rv-card"><p class="rv-meta"><span class="rv-st" role="img" aria-label="' + r.s + '/5">' + stars(r.s) + '</span> · ' + esc((SVC[r.svc] || SVC.other)[L]) + (r.date ? ' · ' + esc(r.date) : '') + '</p>' +
-      '<blockquote><p>' + esc(r.text) + '</p></blockquote><p class="rv-who">' + esc(r.name) + '</p>' +
+      '<blockquote><p>' + esc(typeof r.text === 'object' ? (r.text[vi ? 'vi' : 'en'] || r.text.vi) : r.text) + '</p></blockquote><p class="rv-who">' + esc(r.name) + '</p>' +
       (r.reply ? '<div class="rv-reply"><b>' + (vi ? 'Bác sĩ Tú phản hồi' : 'Dr Tú replies') + '</b><p>' + esc(r.reply[vi ? 'vi' : 'en'] || r.reply.vi || r.reply.en) + '</p></div>' : '') + '</article>').join('');
     if (more) { more.hidden = n <= 3; more.textContent = open ? (vi ? 'Thu gọn' : 'Show fewer') : (vi ? 'Xem thêm đánh giá' : 'Show more reviews'); }
   }
