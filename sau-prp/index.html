@@ -3769,9 +3769,22 @@ html, body { margin: 0; }
   #bleed .bleed-l .bl-dot { display: none; }
   #bleed .bleed-l .bl-w { order: 1; display: block; white-space: nowrap; opacity: .92; }
   #bleed .bleed-l .bl-w::after { content: ""; display: block; width: 22px; height: 1px; margin: 9px 0 8px; background: #c9a24a; }
-  #bleed .bleed-t { order: 2; font-size: 23px !important; line-height: 1.18 !important; margin: 0 !important; }
+  #bleed .bleed-t { order: 2; font-size: 22px !important; line-height: 1.18 !important; margin: 0 !important; }
   #bleed .bleed-t em { display: block; }
   #bleed .bleed-l .bl-n { order: 3; display: block; white-space: nowrap; margin-top: 9px; opacity: .8; }
 }</style>
+<style>
+/* regen links: richer */
+.regen-note .topics { gap: 14px 0 !important; margin-top: 28px !important; }
+.regen-note .topics li:not(:last-child)::after { content: "" !important; display: inline-block; width: 5px; height: 5px; margin: 0 16px 4px !important; background: #b8913a; transform: rotate(45deg); vertical-align: middle; }
+.regen-note .topics a { font: 500 21px/1.3 var(--serif) !important; letter-spacing: .01em; color: #2c231d !important; padding: 0 0 5px !important;
+  border-bottom: 1px solid rgba(184,145,58,.75) !important; transition: color .2s, border-color .2s, box-shadow .2s; }
+.regen-note .topics a:hover, .regen-note .topics a:active { color: #8a6a1e !important; border-bottom-color: #b8913a !important; box-shadow: inset 0 -1px 0 #b8913a; }
+.regen-note .topics a:focus-visible { outline: 2px solid #b8913a; outline-offset: 4px; }
+@media (max-width: 700px) {
+  .regen-note .topics a { font-size: 20px !important; }
+  .regen-note .topics li:not(:last-child)::after { margin: 0 12px 4px !important; }
+}
+</style>
 </body>
 </html>
