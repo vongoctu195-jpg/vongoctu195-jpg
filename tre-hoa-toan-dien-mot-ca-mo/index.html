@@ -2577,6 +2577,7 @@ body.page-view .bar .primary { display: none; }
 (() => {
   const HOME = ['tim-kiem', 'bat-dau', 'treatments', 'bleed', 'doctor', 'theatre', 'explore', 'reviews'];
   const PAGES = { trian: ['mentor'], mentorsv: ['mentor-sinh-vien'], sharing: ['sharing', 'my-story', 'media', 'journal', 'dayinlife', 'stories', 'share-send'], knowledge: ['knowledge', 'recovery', 'faq'], kbage: ['tuoi-lao-hoa'], ag2: ['lao-hoa-20-30'], ag3: ['lao-hoa-40-50'], pf1: ['chuan-bi-cay-mo'], pf2: ['truoc-ngay-cay-mo'], pf3: ['ngay-cay-mo'], ac1: ['tuan-dau-sau-cay-mo'], ac2: ['mo-bam-re'], ac3: ['ket-qua-cay-mo'], cd1: ['cang-da-luc-nao'], cd2: ['cang-da-noi-so'], cd3: ['cang-da-chuan-bi'], cd4: ['cang-da-chon-noi'], cp1: ['sau-cang-da-tuan-dau'], cp2: ['sau-cang-da-thang-dau'], cp3: ['sau-cang-da-lau-dai'], ec1: ['sau-mi-mat-tuan-dau'], ec2: ['sau-mi-mat-thang-dau'], ec3: ['sau-mi-mat-lau-dai'], pa1: ['cay-mo-la-gi'], pa2: ['microfat-nanofat-te-bao-goc'], td1: ['tre-hoa-nhieu-lop'], td2: ['tre-hoa-mot-ca'], td3: ['tre-hoa-giu-lau'], nr1: ['not-ruoi-truoc-khi-xoa'], nr2: ['not-ruoi-sau-khi-xoa'], pl1: ['peel-da-hop-khong'], pl2: ['peel-da-khi-va-sau'], bm1: ['bong-mat-la-gi'], bm2: ['bong-mat-dieu-tri'], aj1: ['sau-tiem-botox'], aj2: ['sau-tiem-filler'], aj3: ['sau-tiem-skin-booster'], bh1: ['tay-truoc-khi-lam'], bh2: ['tay-sau-khi-lam'], lc1: ['laser-co2-la-gi'], lc2: ['laser-co2-khi-va-sau'], vk1: ['vung-kin-hieu-dung'], vk2: ['vung-kin-hoi-phuc'], pq1: ['prp-la-gi'], pq2: ['prp-giup-duoc-gi'], pq3: ['prp-mot-buoi'], aj4: ['sau-prp'], xf1: ['svf-la-gi'], xf2: ['svf-giup-duoc-gi'], xf3: ['svf-trong-ca-mo'], fd1: ['lam-day-mat-gi'], fd2: ['mo-hay-ha'], fd3: ['qua-filler'], fd4: ['ha-it-ai-ke'], fd5: ['tac-mach'], sc1: ['duoc-my-pham-la-gi'], sc2: ['skincare-nghien-cuu'], sc3: ['skincare-toi-gian'], rt1: ['retinoid-la-gi'], rt2: ['retinoid-cach-dung'], rt3: ['retinoid-ai-khong-nen'], rt4: ['retinoid-tretinoin'], cg1: ['collagen-uong'], cg2: ['collagen-boi'], mx1: ['may-tre-hoa-la-gi'], mx2: ['may-tre-hoa-nghien-cuu'], mx3: ['may-tre-hoa-khi-nao'], em1: ['mi-mat-sup'], em2: ['mi-mat-lan-dau'], em3: ['mi-mat-sua-lai'], sk1: ['sb-la-gi'], sk2: ['sb-ai-hop'], sk3: ['sb-an-toan'], bt1: ['botox-la-gi'], bt2: ['botox-co-nghien'], bt3: ['botox-ngung-co-xe'], bt4: ['botox-bien-chung'], international: ['international'], book: ['journey', 'book'], facelift: ['facelift', 'fl-what', 'fl-how', 'fl-after', 'fl-risk', 'fl-cost'], eyelid: ['eyelid', 'ey-what', 'ey-how', 'ey-after', 'ey-risk', 'ey-cost'], microfat: ['microfat', 'mf-what', 'mf-how', 'mf-after', 'mf-risk', 'mf-cost'], nanofat: ['nanofat', 'nf-what', 'nf-how', 'nf-after', 'nf-risk', 'nf-cost'], hands: ['hands', 'hd-what', 'hd-how', 'hd-after', 'hd-risk', 'hd-cost'], botox: ['botox', 'bx-what', 'bx-how', 'bx-after', 'bx-risk', 'bx-cost'], filler: ['filler', 'fi-what', 'fi-how', 'fi-after', 'fi-risk', 'fi-cost'], skinbooster: ['skinbooster', 'sb-what', 'sb-how', 'sb-after', 'sb-risk', 'sb-cost'] };
+  const ALSO = { gioithieu: ['doctor', 'theatre'], dichvu: ['treatments'] };
   const hero = document.querySelector('header.hero');
   const tag = (id, v) => { const el = document.getElementById(id); if (el) el.dataset.sec = v; };
   HOME.forEach(id => tag(id, 'home')); if (hero) hero.dataset.sec = 'home';
@@ -2595,7 +2596,10 @@ body.page-view .bar .primary { display: none; }
   function route() {
     const id = decodeURIComponent(location.hash.slice(1));
     let page = null; for (const k in PAGES) if (PAGES[k].includes(id)) page = k;
-    document.querySelectorAll('[data-sec]').forEach(el => { el.hidden = page ? el.dataset.sec !== page : el.dataset.sec !== 'home'; });
+    // 2026-12-07 (user): a menu item opens only its own part, not the whole home page.
+    // These home sections also open as pages of their own; the home page still shows them all.
+    if (!page) for (const k in ALSO) if (ALSO[k].includes(id)) page = k;
+    document.querySelectorAll('[data-sec]').forEach(el => { el.hidden = page ? !(el.dataset.sec === page || (ALSO[page] || []).includes(el.id)) : el.dataset.sec !== 'home'; });
     // Sharing shows one story at a time: the tribute by default, or the one the reader picked
     if (page === 'sharing') {
       const subs = PAGES.sharing.slice(1), cur = subs.includes(id) ? id : subs[0];
@@ -2605,7 +2609,7 @@ body.page-view .bar .primary { display: none; }
     document.body.classList.toggle('page-view', !!page);
     requestAnimationFrame(() => {
       const t = id && document.getElementById(id);
-      if (page) { const first = PAGES[page][0]; if (!t || id === first) { window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 80); } else window.scrollTo(0, t.getBoundingClientRect().top + scrollY - 96); }
+      if (page) { const first = (PAGES[page] || ALSO[page])[0]; if (!t || id === first) { window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 80); } else window.scrollTo(0, t.getBoundingClientRect().top + scrollY - 96); }
       else if (t && id !== 'home') t.scrollIntoView(); else window.scrollTo(0, 0);
     });
   }
