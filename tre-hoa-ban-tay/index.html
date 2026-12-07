@@ -765,7 +765,7 @@ body::after { opacity: .035; }
   <div class="hero-body" id="top">
     <p class="crumb"><span data-i18n="cr1">Trang chủ</span> · <span data-i18n="cr2">Giới thiệu</span> · Dr Võ Ngọc Tú</p>
     <p class="label" data-i18n="hero_label">Trẻ hoá gương mặt &amp; Phẫu thuật tái tạo</p>
-    <h1><span>Võ Ngọc Tú</span></h1>
+    <h1><span><small class="h1-pre" data-i18n="h1_pre">BS</small> Võ Ngọc Tú</span></h1>
     <p class="sub" data-i18n="h1tag">Tái tạo thanh xuân, vẹn nguyên là bạn.</p>
     <p class="hero-lead" data-i18n="hero_lead">Phẫu thuật trẻ hoá gương mặt tự nhiên tại TP. Hồ Chí Minh: căng da mặt, trẻ hoá vùng mắt và cấy mỡ tự thân.</p>
     <div class="hero-ctas"><a class="circle-link" href="#book"><span class="c" aria-hidden="true">→</span><span data-i18n="cta">Đặt lịch tư vấn</span></a><a class="hero-alt" href="#treatments" data-i18n="cn_find">Bạn đang băn khoăn điều gì?</a><a class="hero-search" href="#tim-kiem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="tk_btn">Tìm kiếm</span></a></div>
@@ -2158,6 +2158,8 @@ body { font-family: var(--sans); font-size: 16px; font-weight: 400; }
 .hero h1::after { display: none !important; }
 .hero .label { margin: 0 0 18px !important; color: #e8dcc0 !important; }
 .hero h1 { margin: 0 0 34px !important; }
+.hero h1 .h1-pre { font-size: .5em; letter-spacing: .12em; vertical-align: .32em; margin-right: .18em; opacity: .92; }
+@media (max-width: 860px) { .hero h1 .h1-pre { display: block; font-size: .42em; letter-spacing: .3em; margin: 0 0 .35em; vertical-align: 0; } }
 .hero .sub { position: relative; padding-left: 26px; margin: 0 0 46px !important; background: none !important; -webkit-text-fill-color: currentColor !important; color: #e3c47c !important; }
 .hero .sub::before { content: ""; position: absolute; left: 0; top: .12em; bottom: .12em; width: 2px; background: linear-gradient(180deg, #f0d896, #c9a24a); transform-origin: top; }
 .hero .sub .w { display: inline-block; }
