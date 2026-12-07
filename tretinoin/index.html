@@ -973,7 +973,7 @@ document.addEventListener('click', e => {
 <figure class="bleed" id="bleed">
   <img decoding="async" src="bleed.jpg" alt="Dr Võ Ngọc Tú concentrating during surgery" width="1500" height="940" loading="lazy">
   <figcaption>
-    <p class="bleed-l">Dr Võ Ngọc Tú · <span data-i18n="bl_l">Trong phòng mổ</span></p>
+    <p class="bleed-l"><span class="bl-n" data-i18n="bl_n">Bác sĩ Võ Ngọc Tú</span><span class="bl-dot"> · </span><span class="bl-w" data-i18n="bl_l">Trong phòng mổ</span></p>
     <p class="bleed-t" data-i18n="bl_t">Từng chi tiết <em>đều quan trọng.</em></p>
   </figcaption>
 </figure>
@@ -3777,5 +3777,25 @@ html, body { margin: 0; }
 }
 @media (max-width: 860px) { #doctor .doctor > div > .creds > li { padding-top: 7px !important; padding-bottom: 7px !important; } #doctor .creds li small { line-height: 1.45 !important; } }
 </style>
+<style>
+/* topic buttons: hover colour */
+@media (hover: hover) {
+  .rc-tab:not([aria-selected="true"]):hover, .kt-tab:not([aria-selected="true"]):hover { background: #efe2c6 !important; border-color: #b8913a !important; color: #7a5c14 !important; }
+}
+.rc-tab:not([aria-selected="true"]):active, .kt-tab:not([aria-selected="true"]):active { background: #efe2c6 !important; border-color: #b8913a !important; color: #7a5c14 !important; }
+.rc-tab:focus-visible, .kt-tab:focus-visible { outline: 2px solid #b8913a; outline-offset: 3px; }
+</style>
+<style>
+/* bleed band: words on phones */
+@media (max-width: 700px) {
+  #bleed.bleed figcaption { display: flex !important; flex-direction: column; align-items: flex-start; left: 20px !important; bottom: 16px !important; max-width: 160px; }
+  #bleed .bleed-l { display: contents !important; font: 500 9.5px/1.6 var(--sans) !important; letter-spacing: .13em !important; }
+  #bleed .bleed-l .bl-dot { display: none; }
+  #bleed .bleed-l .bl-w { order: 1; display: block; white-space: nowrap; opacity: .92; }
+  #bleed .bleed-l .bl-w::after { content: ""; display: block; width: 22px; height: 1px; margin: 9px 0 8px; background: #c9a24a; }
+  #bleed .bleed-t { order: 2; font-size: 23px !important; line-height: 1.18 !important; margin: 0 !important; }
+  #bleed .bleed-t em { display: block; }
+  #bleed .bleed-l .bl-n { order: 3; display: block; white-space: nowrap; margin-top: 9px; opacity: .8; }
+}</style>
 </body>
 </html>
