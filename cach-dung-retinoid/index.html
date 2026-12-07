@@ -1033,7 +1033,7 @@ document.addEventListener('click', e => {
   <div class="eb-end">
     <p class="eb-next" data-i18n="rtn_e2">Phần cuối: ai không nên dùng, và những điều nên nhớ.</p>
     <p class="mt-sign"><b data-i18n="bt_sig">Bác sĩ Võ Ngọc Tú</b></p>
-    <div class="kb-refs"><p data-i18n="bt_ref">Tài liệu tham khảo</p><ol><li>Griffiths CE, Kang S, Ellis CN, et al. Two concentrations of topical tretinoin (retinoic acid) cause similar improvement of photoaging but different degrees of irritation. <i>Arch Dermatol.</i> 1995;131(9):1037–1044. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/7544967/" target="_blank" rel="noopener">PubMed ↗</a></li><li>Mukherjee S, Date A, Patravale V, et al. Retinoids in the treatment of skin aging: an overview of clinical efficacy and safety. <i>Clin Interv Aging.</i> 2006;1(4):327–348. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/18046911/" target="_blank" rel="noopener">PubMed ↗</a></li><li>Weiss JS, Ellis CN, Headington JT, et al. Topical tretinoin improves photoaged skin: a double-blind vehicle-controlled study. <i>JAMA.</i> 1988;259(4):527–532. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/3336176/" target="_blank" rel="noopener">PubMed ↗</a></li><li>Kafi R, Kwak HSR, Schumacher WE, et al. Improvement of naturally aged skin with vitamin A (retinol). <i>Arch Dermatol.</i> 2007;143(5):606–612. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/17515510/" target="_blank" rel="noopener">PubMed ↗</a></li></ol></div>
+    <div class="kb-refs"><p data-i18n="bt_ref">Tài liệu tham khảo</p><ol><li>Griffiths CE, Kang S, Ellis CN, et al. Two concentrations of topical tretinoin (retinoic acid) cause similar improvement of photoaging but different degrees of irritation. <i>Arch Dermatol.</i> 1995;131(9):1037–1044. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/7544967/" target="_blank" rel="noopener">PubMed ↗</a></li><li>Huang HY, Lee LTJ. Tretinoin for photodamaged facial skin: systematic review and meta-analysis of randomized controlled trials. <i>Dermatol Pract Concept.</i> 2025;15(4):e20255172. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/41236273/" target="_blank" rel="noopener">PubMed â†—</a></li><li>Weiss JS, Ellis CN, Headington JT, et al. Topical tretinoin improves photoaged skin: a double-blind vehicle-controlled study. <i>JAMA.</i> 1988;259(4):527–532. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/3336176/" target="_blank" rel="noopener">PubMed ↗</a></li><li>Kafi R, Kwak HSR, Schumacher WE, et al. Improvement of naturally aged skin with vitamin A (retinol). <i>Arch Dermatol.</i> 2007;143(5):606–612. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/17515510/" target="_blank" rel="noopener">PubMed ↗</a></li></ol></div>
     <div class="kb-cta"><p data-i18n="skc_cta_p">Bạn không chắc da mình thật sự cần gì? Đặt lịch để bác sĩ Tú khám da và gợi ý một quy trình đơn giản, hợp với bạn.</p><a class="st-go" href="#book" data-svc="Face" data-i18n="cg_go">Đặt lịch khám da</a></div>
     <nav class="kb-series-nav"><a href="/retinoid-la-gi/" data-i18n="rtn_pv1">← Phần 1: Retinoid là gì?</a><a href="/ai-khong-nen-dung-retinoid/" data-i18n="rtn_nx3">Phần 3: Ai không nên dùng →</a></nav>
     <p class="kb-back"><a href="#knowledge" data-i18n="ag_back">← Xem thêm kiến thức y khoa</a></p>
@@ -3829,12 +3829,20 @@ html, body { margin: 0; }
 .cn-fig img { display: block; width: 100%; height: auto; border-radius: 2px; }
 .cn-fig figcaption { padding-top: 10px; text-align: center; font: 500 11px/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: inherit; opacity: .75; }
 .cn-side { width: min(100%, 440px); margin-inline: auto; }
+.cn-fig { overflow: visible !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; }
+.cn-fig figcaption { white-space: normal !important; overflow: visible !important; padding: 10px 8px 0 !important; text-indent: 0 !important; position: static !important; }
 .cn-pair { display: grid; gap: 10px; margin: 26px 0 30px; }
 .cn-pair .cn-fig { margin: 0; }
 .cn-q { margin: 30px 0 !important; padding: 4px 0 4px 20px; border-left: 2px solid #c9a24a; font: italic 400 clamp(21px, 2.2vw, 26px)/1.45 var(--serif) !important; color: #e2c27a !important; }
 .cn-list { margin: 0 0 18px; padding-left: 22px; line-height: 1.75; }
 .cn-list li { margin-bottom: 8px; }
 .cn-note { font-size: 13px !important; opacity: .7; margin-top: 18px !important; }
+</style>
+<style>
+/* captions never clipped by rounded figures */
+.plate:has(> figcaption), .filmstrip figure:has(> figcaption), .pstory figure:has(> figcaption) { overflow: visible !important; border-radius: 0 !important; }
+.plate:has(> figcaption) > img, .filmstrip figure:has(> figcaption) > img, .pstory figure:has(> figcaption) > img { border-radius: 22px; }
+.cn-fig > img { border-radius: 14px !important; }
 </style>
 </body>
 </html>

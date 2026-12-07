@@ -1033,7 +1033,7 @@ document.addEventListener('click', e => {
     <blockquote class="mt-pull"><p data-i18n="rtn_pull3">Mình không muốn bạn mua thêm. Mình muốn bạn mua ít hơn, nhưng đúng hơn.</p></blockquote>
     <p class="mt-sign"><b data-i18n="bt_sig">Bác sĩ Võ Ngọc Tú</b></p>
     <p class="mt-about" data-i18n="cg_note">Bài viết mang tính chia sẻ kiến thức, không thay thế cho việc thăm khám trực tiếp.</p>
-    <div class="kb-refs"><p data-i18n="bt_ref">Tài liệu tham khảo</p><ol><li>Kaplan YC, Ozsarfati J, Etwel F, et al. Pregnancy outcomes following first-trimester exposure to topical retinoids: a systematic review and meta-analysis. <i>Br J Dermatol.</i> 2015;173(5):1132–1141. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/26215715/" target="_blank" rel="noopener">PubMed ↗</a></li><li>Mukherjee S, Date A, Patravale V, et al. Retinoids in the treatment of skin aging: an overview of clinical efficacy and safety. <i>Clin Interv Aging.</i> 2006;1(4):327–348. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/18046911/" target="_blank" rel="noopener">PubMed ↗</a></li></ol></div>
+    <div class="kb-refs"><p data-i18n="bt_ref">Tài liệu tham khảo</p><ol><li>Kaplan YC, Ozsarfati J, Etwel F, et al. Pregnancy outcomes following first-trimester exposure to topical retinoids: a systematic review and meta-analysis. <i>Br J Dermatol.</i> 2015;173(5):1132–1141. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/26215715/" target="_blank" rel="noopener">PubMed ↗</a></li><li>Huang HY, Lee LTJ. Tretinoin for photodamaged facial skin: systematic review and meta-analysis of randomized controlled trials. <i>Dermatol Pract Concept.</i> 2025;15(4):e20255172. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/41236273/" target="_blank" rel="noopener">PubMed â†—</a></li></ol></div>
     <div class="svc-rel kb-svc"><p class="rel-h" data-i18n="rel_svc">Dịch vụ liên quan</p><ul class="rel-list"><li><a href="/skin-booster/" data-i18n="sb_h">Skin booster</a><span class="rel-m" data-i18n="sb_l">Không phẫu thuật</span></li><li><a href="/nanofat-cocktail/" data-i18n="nf_h">Nanofat cocktail</a><span class="rel-m" data-i18n="fl_l">Phẫu thuật trẻ hoá</span></li><li><a href="/cay-mo-microfat/" data-i18n="mf_h">Cấy mỡ microfat</a><span class="rel-m" data-i18n="fl_l">Phẫu thuật trẻ hoá</span></li><li><a href="/cang-da-mat/" data-i18n="fl_h">Căng da mặt</a><span class="rel-m" data-i18n="fl_l">Phẫu thuật trẻ hoá</span></li></ul></div>
     <div class="kb-cta"><p data-i18n="skc_cta_p">Bạn không chắc da mình thật sự cần gì? Đặt lịch để bác sĩ Tú khám da và gợi ý một quy trình đơn giản, hợp với bạn.</p><a class="st-go" href="#book" data-svc="Face" data-i18n="cg_go">Đặt lịch khám da</a></div>
     <nav class="kb-series-nav"><a href="/cach-dung-retinoid/" data-i18n="rtn_pv2">← Phần 2: Dùng thế nào</a><a href="/tretinoin/" data-i18n="rtn_nx4">Phần 4: Tretinoin →</a></nav>
@@ -3830,12 +3830,20 @@ html, body { margin: 0; }
 .cn-fig img { display: block; width: 100%; height: auto; border-radius: 2px; }
 .cn-fig figcaption { padding-top: 10px; text-align: center; font: 500 11px/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: inherit; opacity: .75; }
 .cn-side { width: min(100%, 440px); margin-inline: auto; }
+.cn-fig { overflow: visible !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; }
+.cn-fig figcaption { white-space: normal !important; overflow: visible !important; padding: 10px 8px 0 !important; text-indent: 0 !important; position: static !important; }
 .cn-pair { display: grid; gap: 10px; margin: 26px 0 30px; }
 .cn-pair .cn-fig { margin: 0; }
 .cn-q { margin: 30px 0 !important; padding: 4px 0 4px 20px; border-left: 2px solid #c9a24a; font: italic 400 clamp(21px, 2.2vw, 26px)/1.45 var(--serif) !important; color: #e2c27a !important; }
 .cn-list { margin: 0 0 18px; padding-left: 22px; line-height: 1.75; }
 .cn-list li { margin-bottom: 8px; }
 .cn-note { font-size: 13px !important; opacity: .7; margin-top: 18px !important; }
+</style>
+<style>
+/* captions never clipped by rounded figures */
+.plate:has(> figcaption), .filmstrip figure:has(> figcaption), .pstory figure:has(> figcaption) { overflow: visible !important; border-radius: 0 !important; }
+.plate:has(> figcaption) > img, .filmstrip figure:has(> figcaption) > img, .pstory figure:has(> figcaption) > img { border-radius: 22px; }
+.cn-fig > img { border-radius: 14px !important; }
 </style>
 </body>
 </html>

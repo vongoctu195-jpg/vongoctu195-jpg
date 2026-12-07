@@ -1036,7 +1036,7 @@ document.addEventListener('click', e => {
   <div class="eb-end">
     <p class="eb-next" data-i18n="cd_e3">Phần cuối: chọn nơi phẫu thuật thế nào.</p>
     <p class="mt-sign"><b data-i18n="bt_sig">Bác sĩ Võ Ngọc Tú</b></p>
-    <div class="kb-refs"><p data-i18n="bt_ref">Tài liệu tham khảo</p><ol><li>Rees TD, Liverett DM, Guy CL. The effect of cigarette smoking on skin-flap survival in the face lift patient. <i>Plast Reconstr Surg.</i> 1984;73(6):911–915. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/6728942/" target="_blank" rel="noopener">PubMed ↗</a></li><li>Grover R, Jones BM, Waterhouse N. The prevention of haematoma following rhytidectomy: a review of 1078 consecutive facelifts. <i>Br J Plast Surg.</i> 2001;54(6):481–486. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/?term=The%20prevention%20of%20haematoma%20following%20rhytidectomy%3A%20a%20review%20of%201078%20consecutive%20facelifts" target="_blank" rel="noopener">PubMed ↗</a></li><li>Ang-Lee MK, Moss J, Yuan CS. Herbal medicines and perioperative care. <i>JAMA.</i> 2001;286(2):208–216. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/11448284/" target="_blank" rel="noopener">PubMed ↗</a></li></ol></div>
+    <div class="kb-refs"><p data-i18n="bt_ref">Tài liệu tham khảo</p><ol><li>Rees TD, Liverett DM, Guy CL. The effect of cigarette smoking on skin-flap survival in the face lift patient. <i>Plast Reconstr Surg.</i> 1984;73(6):911–915. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/6728942/" target="_blank" rel="noopener">PubMed ↗</a></li><li>Ang-Lee MK, Moss J, Yuan CS. Herbal medicines and perioperative care. <i>JAMA.</i> 2001;286(2):208–216. <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/11448284/" target="_blank" rel="noopener">PubMed ↗</a></li></ol></div>
     <div class="kb-cta"><p data-i18n="cd_cta_p">Đang cân nhắc căng da mặt? Đặt lịch để bác sĩ Tú khám và giải thích rõ gương mặt bạn cần gì, và chưa cần gì.</p><a class="st-go" href="#book" data-svc="Face" data-i18n="cd_go">Đặt lịch tư vấn căng da mặt</a></div>
     <nav class="kb-series-nav"><a href="/cang-da-mat-co-an-toan-khong/" data-i18n="cd_pv2">← Phần 2: Điều tôi lo nhất</a><a href="/chon-noi-cang-da-mat/" data-i18n="cd_nx4">Phần 4: Chọn đúng nơi →</a></nav>
     <p class="kb-back"><a href="#knowledge" data-i18n="ag_back">← Xem thêm kiến thức y khoa</a></p>
@@ -3833,12 +3833,20 @@ html, body { margin: 0; }
 .cn-fig img { display: block; width: 100%; height: auto; border-radius: 2px; }
 .cn-fig figcaption { padding-top: 10px; text-align: center; font: 500 11px/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: inherit; opacity: .75; }
 .cn-side { width: min(100%, 440px); margin-inline: auto; }
+.cn-fig { overflow: visible !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; }
+.cn-fig figcaption { white-space: normal !important; overflow: visible !important; padding: 10px 8px 0 !important; text-indent: 0 !important; position: static !important; }
 .cn-pair { display: grid; gap: 10px; margin: 26px 0 30px; }
 .cn-pair .cn-fig { margin: 0; }
 .cn-q { margin: 30px 0 !important; padding: 4px 0 4px 20px; border-left: 2px solid #c9a24a; font: italic 400 clamp(21px, 2.2vw, 26px)/1.45 var(--serif) !important; color: #e2c27a !important; }
 .cn-list { margin: 0 0 18px; padding-left: 22px; line-height: 1.75; }
 .cn-list li { margin-bottom: 8px; }
 .cn-note { font-size: 13px !important; opacity: .7; margin-top: 18px !important; }
+</style>
+<style>
+/* captions never clipped by rounded figures */
+.plate:has(> figcaption), .filmstrip figure:has(> figcaption), .pstory figure:has(> figcaption) { overflow: visible !important; border-radius: 0 !important; }
+.plate:has(> figcaption) > img, .filmstrip figure:has(> figcaption) > img, .pstory figure:has(> figcaption) > img { border-radius: 22px; }
+.cn-fig > img { border-radius: 14px !important; }
 </style>
 </body>
 </html>
