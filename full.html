@@ -1467,12 +1467,12 @@ document.addEventListener('click', e => {
     <p class="label" data-i18n="mk_l">Một tuần đáng nhớ</p>
     <h3 class="mk-h" data-i18n="mk_h">Cùng GS. <em>McKay McKinnon</em></h3>
     <p class="mk-p" data-i18n="mk_p1">Tháng 10/2025, tôi được theo GS. McKay McKinnon phụ mổ và học tập suốt một tuần trong chuyến phẫu thuật nhân đạo tại Bệnh viện FV. Thầy là một trong những phẫu thuật viên tạo hình hàng đầu thế giới, nhưng điều tôi nhớ nhất lại rất đời thường: thầy sẵn sàng chia nửa phần cơm trưa khi thấy tôi chưa có gì ăn, và lần đầu tiên trong đời, có một giáo sư đứng phụ cắt chỉ cho tôi khâu.</p>
-    <p class="mk-p" data-i18n="mk_p2">Tận tuỵ với bệnh nhân, tỉ mỉ trong từng ca mổ, hết lòng với học trò. Một tuần mệt nhoài, nhưng tôi trưởng thành hơn trong tư duy phẫu thuật và vững vàng hơn trong nghề.</p>
+    <p class="mk-p" data-i18n="mk_p2">Có buổi sáng, ca mổ đầu vừa xong, Thầy rời phòng mổ, đi thẳng xuống khoa chẩn đoán hình ảnh để xem phim và hội chẩn cho ca mổ tiếp theo. Trên đường đi, Thầy mua cà phê cho hai đệ tử: tôi và anh Tiềm, trợ lý của Thầy. Điều tôi trân trọng nhất ở Thầy là sự tận tâm, chuyên nghiệp, rõ ràng, và mọi quyết định luôn vì lợi ích của người bệnh. Một tuần mệt nhoài, nhưng tôi trưởng thành hơn trong tư duy phẫu thuật và vững vàng hơn trong nghề.</p>
     <div class="ev-strip">
-      <figure><img decoding="async" src="ev-mckinnon-fv.jpg" alt="Dr Tú with Prof. McKay McKinnon and colleagues at FV Hospital" width="960" height="1280" loading="lazy"><figcaption data-i18n="mk_c1">Tại Bệnh viện FV</figcaption></figure>
       <figure><img decoding="async" src="ev-mckinnon-ca-mo.jpg" alt="Dr Tú, Prof. McKinnon and his assistant removing a giant neurofibroma from a child" width="960" height="1280" loading="lazy"><figcaption data-i18n="mk_c4">Cùng Thầy và anh Tiềm trong ca mổ cắt khối u sợi thần kinh khổng lồ ở mông cho một bệnh nhi</figcaption></figure>
       <figure><img decoding="async" src="ev-mckinnon-huong-dan.jpg" alt="Prof. McKinnon guiding Dr Tú at a workstation in the theatre suite" width="960" height="1280" loading="lazy"><figcaption data-i18n="mk_c2">Thầy chỉ dẫn từng chút</figcaption></figure>
-      <figure><img decoding="async" src="ev-mckinnon-trua.jpg" alt="Prof. McKinnon buying morning coffee for his two students at the hospital cafe" width="960" height="1280" loading="lazy"><figcaption data-i18n="mk_c3">Cà phê sáng Thầy mua cho hai đệ tử: tôi và anh Tiềm, trợ lý của Thầy</figcaption></figure>
+      <figure><img decoding="async" src="ev-mckinnon-trua.jpg" alt="Prof. McKinnon buying coffee for his two students between two operations" width="960" height="1280" loading="lazy"><figcaption data-i18n="mk_c3">Cà phê giữa hai ca mổ, Thầy mua cho hai đệ tử: tôi và anh Tiềm, trợ lý của Thầy</figcaption></figure>
+      <figure><img decoding="async" src="ev-mckinnon-fv.jpg" alt="Saying goodbye to Prof. McKay McKinnon and colleagues at FV Hospital at the end of the mission" width="960" height="1280" loading="lazy"><figcaption data-i18n="mk_c1">Chia tay Thầy tại Bệnh viện FV, khi chuyến mổ nhân đạo khép lại</figcaption></figure>
     </div>
   </div>
 </section>
@@ -6836,6 +6836,9 @@ body.page-view .bar .primary { display: none; }
       document.querySelectorAll('.share-nav a').forEach(a => { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     }
     document.body.classList.toggle('page-view', !!page);
+    /* coming back (Back, browser back, swipe back): return to the spot the reader left */
+    const st = history.state;
+    if (st && typeof st.y === 'number') { const y = st.y; [0, 80, 350].forEach(ms => setTimeout(() => window.scrollTo(0, y), ms)); return; }
     requestAnimationFrame(() => {
       const t = id && document.getElementById(id);
       if (page) { const first = (PAGES[page] || ALSO[page])[0]; if (!t || id === first) { window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 80); } else window.scrollTo(0, t.getBoundingClientRect().top + scrollY - 96); }
@@ -6849,6 +6852,12 @@ body.page-view .bar .primary { display: none; }
     /* smooth round 6: any fresh open of the booking page starts on home */
     if (PAGES.book && PAGES.book.includes(h) && location.hash === h0) history.replaceState(null, '', location.pathname + location.search);
   } catch (e) {}
+  /* remember where the reader is before an in-page link opens another part (read back by route() on Back) */
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.classList.contains('pt-home') || a.getAttribute('href') === location.hash) return;
+    try { history.replaceState(Object.assign({}, history.state, { y: window.scrollY }), '', location.href); } catch (err) {}
+  }, true);
   addEventListener('hashchange', route); route();
 })();
 </script>
@@ -7118,12 +7127,11 @@ body.menu-open .lang-quick { display: none; }
     e.preventDefault();
     e.stopPropagation();
     if (trail.length > 1) {
-      trail.pop();
-      const prev = trail[trail.length - 1];
+      const prev = trail[trail.length - 2];
       const id = prev.slice(1);
       if (id && !document.getElementById(id) && !document.querySelector('[data-page="' + id + '"]') && !document.getElementById('journey')) { location.href = '/' + prev; return; }
-      stepping = true;
-      location.hash = prev;
+      /* 2026-12-07: a real history step, so the router can put the reader back where they were (scroll kept in history.state) */
+      history.back();
       return;
     }
     if (!document.getElementById('journey')) { location.href = '/'; return; }

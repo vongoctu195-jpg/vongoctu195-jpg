@@ -2610,6 +2610,9 @@ body.page-view .bar .primary { display: none; }
       document.querySelectorAll('.share-nav a').forEach(a => { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     }
     document.body.classList.toggle('page-view', !!page);
+    /* coming back (Back, browser back, swipe back): return to the spot the reader left */
+    const st = history.state;
+    if (st && typeof st.y === 'number') { const y = st.y; [0, 80, 350].forEach(ms => setTimeout(() => window.scrollTo(0, y), ms)); return; }
     requestAnimationFrame(() => {
       const t = id && document.getElementById(id);
       if (page) { const first = (PAGES[page] || ALSO[page])[0]; if (!t || id === first) { window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 80); } else window.scrollTo(0, t.getBoundingClientRect().top + scrollY - 96); }
@@ -2623,6 +2626,12 @@ body.page-view .bar .primary { display: none; }
     /* smooth round 6: any fresh open of the booking page starts on home */
     if (PAGES.book && PAGES.book.includes(h) && location.hash === h0) history.replaceState(null, '', location.pathname + location.search);
   } catch (e) {}
+  /* remember where the reader is before an in-page link opens another part (read back by route() on Back) */
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.classList.contains('pt-home') || a.getAttribute('href') === location.hash) return;
+    try { history.replaceState(Object.assign({}, history.state, { y: window.scrollY }), '', location.href); } catch (err) {}
+  }, true);
   addEventListener('hashchange', route); route();
 })();
 </script>
@@ -2892,12 +2901,11 @@ body.menu-open .lang-quick { display: none; }
     e.preventDefault();
     e.stopPropagation();
     if (trail.length > 1) {
-      trail.pop();
-      const prev = trail[trail.length - 1];
+      const prev = trail[trail.length - 2];
       const id = prev.slice(1);
       if (id && !document.getElementById(id) && !document.querySelector('[data-page="' + id + '"]') && !document.getElementById('journey')) { location.href = '/' + prev; return; }
-      stepping = true;
-      location.hash = prev;
+      /* 2026-12-07: a real history step, so the router can put the reader back where they were (scroll kept in history.state) */
+      history.back();
       return;
     }
     if (!document.getElementById('journey')) { location.href = '/'; return; }
