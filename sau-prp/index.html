@@ -3816,5 +3816,20 @@ html, body { margin: 0; }
 .brand:hover .brand-logo .lg-acc, .brand:active .brand-logo .lg-acc, .brand:focus-visible .brand-logo .lg-acc { transform: rotate(-14deg) scale(1.1); }
 .brand { -webkit-tap-highlight-color: transparent; }
 </style>
+<style>
+/* patient story: cô N. (single column, photos inside the story) */
+.pstory-long { grid-template-columns: minmax(0, 1fr) !important; max-width: 720px; margin-inline: auto; }
+.pstory-long .pstory-h { margin-bottom: 10px; }
+.cn-fig { margin: 26px 0 30px; position: relative; }
+.cn-fig img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.cn-fig figcaption { padding-top: 10px; text-align: center; font: 500 11px/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: .75; }
+.cn-side { width: min(100%, 440px); margin-inline: auto; }
+.cn-pair { display: grid; gap: 10px; margin: 26px 0 30px; }
+.cn-pair .cn-fig { margin: 0; }
+.cn-q { margin: 30px 0 !important; padding: 4px 0 4px 20px; border-left: 2px solid #c9a24a; font: italic 400 clamp(21px, 2.2vw, 26px)/1.45 var(--serif) !important; color: #e2c27a !important; }
+.cn-list { margin: 0 0 18px; padding-left: 22px; line-height: 1.75; }
+.cn-list li { margin-bottom: 8px; }
+.cn-note { font-size: 13px !important; opacity: .7; margin-top: 18px !important; }
+</style>
 </body>
 </html>
