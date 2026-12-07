@@ -1126,7 +1126,7 @@ window.sendForm = async (form, subject, body, replyTo) => {
 
 <script>
   var VI_BAKED = true;
-  const VI = {"tv_journey":"Hành trình của bạn","sh_more":"Đọc tiếp","tvf_how":"Quy trình","tvf_cost":"Chi phí tham khảo","h3":"Bệnh viện Ung Bướu TP.HCM","menu_close":"Đóng"};
+  const VI = {"tv_journey":"Hành trình của bạn","tv_t1":"Phẫu thuật","tv_t3":"Y học tái tạo","sh_more":"Đọc tiếp","tv_t2":"Không phẫu thuật","tvf_how":"Quy trình","tvf_cost":"Chi phí tham khảo","h3":"Bệnh viện Ung Bướu TP.HCM","tv_next":"Xem tiếp","menu_close":"Đóng"};
   const MSG = {
     en: { ok: 'Email address copied.', sel: 'Email address selected. Press Ctrl+C to copy.' },
     vi: { ok: 'Đã sao chép địa chỉ email.', sel: 'Đã chọn địa chỉ email. Nhấn Ctrl+C để sao chép.' }
@@ -2140,8 +2140,9 @@ body { font-family: var(--sans); font-size: 16px; font-weight: 400; }
 .hero h1::after { display: none !important; }
 .hero .label { margin: 0 0 18px !important; color: #e8dcc0 !important; }
 .hero h1 { margin: 0 0 34px !important; }
-.hero h1 .h1-pre { font-size: .5em; letter-spacing: .12em; vertical-align: .32em; margin-right: .18em; opacity: .92; }
-@media (max-width: 860px) { .hero h1 .h1-pre { display: block; font-size: .42em; letter-spacing: .3em; margin: 0 0 .35em; vertical-align: 0; } }
+.hero h1 .h1-pre { font-size: .52em; font-style: italic !important; font-weight: 400; text-transform: none; letter-spacing: .02em; color: #c9a24a !important; margin-right: .12em; }
+@media (min-width: 861px) { .hero h1 > span { white-space: nowrap; } .hero h1 { letter-spacing: .035em !important; } }
+@media (max-width: 860px) { .hero h1 > span { white-space: nowrap; } .hero h1 { font-size: clamp(28px, 10.8vw, 54px) !important; letter-spacing: .04em !important; } }
 .hero .sub { position: relative; padding-left: 26px; margin: 0 0 46px !important; background: none !important; -webkit-text-fill-color: currentColor !important; color: #e3c47c !important; }
 .hero .sub::before { content: ""; position: absolute; left: 0; top: .12em; bottom: .12em; width: 2px; background: linear-gradient(180deg, #f0d896, #c9a24a); transform-origin: top; }
 .hero .sub .w { display: inline-block; }
@@ -2421,6 +2422,42 @@ body.menu-open .nav#site-menu a:nth-child(4) { transition-delay: .18s; } body.me
 <script>
 (() => { const tabs = document.querySelectorAll('.tv-tabs button');
   tabs.forEach(t => t.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', x === t)); document.querySelectorAll('[data-tv-panel]').forEach(p => p.hidden = p.dataset.tvPanel !== t.dataset.tv); })); })();
+</script>
+<style>
+/* 2026-12-07: patients missed the 2nd and 3rd service groups. Tabs are numbered and darker; each group ends with links to the other two. */
+.tv-tabs { counter-reset: tvt; }
+.tv-tabs button { counter-increment: tvt; }
+.tv-wrap .tv-tabs button[role="tab"] { color: rgba(31,25,21,.62) !important; }
+.tv-wrap .tv-tabs button[role="tab"][aria-selected="true"] { color: #1f1915 !important; }
+.tv-tabs button::before { content: "0" counter(tvt); display: block; margin-bottom: 6px; font: 500 10.5px/1 var(--sans); font-style: normal; letter-spacing: .22em; color: #b8913a; }
+.tv-tabs button[aria-selected="true"] { color: #1f1915 !important; }
+@media (min-width: 861px) { .tv-tabs button { white-space: nowrap; font-size: clamp(22px, 2.3vw, 34px) !important; } }
+.tv-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(31,25,21,.14); }
+.tv-next-h { font: 500 10.5px/1.6 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #8a6a26; }
+.tv-next button { background: none; border: 0; padding: 4px 0; cursor: pointer; font: italic 400 22px/1.2 var(--serif); color: #1f1915; border-bottom: 1px solid #b8913a; }
+.tv-next button:hover { color: #8a6a26; }
+.tv-next button span { font: 400 16px var(--sans); font-style: normal; margin-left: 6px; color: #b8913a; }
+</style>
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('.tv-tabs button')]; if (!tabs.length) return;
+  const KEYS = { sig: 'tv_t1', reg: 'tv_t3', sup: 'tv_t2' };
+  const EN = { sig: 'Surgical procedures', reg: 'Regenerative medicine', sup: 'Non-surgical' };
+  document.querySelectorAll('[data-tv-panel]').forEach(panel => {
+    const box = document.createElement('div'); box.className = 'tv-next';
+    const h = document.createElement('span'); h.className = 'tv-next-h'; h.setAttribute('data-i18n', 'tv_next'); h.dataset.en = 'Also see'; h.textContent = window.VI && document.documentElement.lang === 'vi' && VI.tv_next || 'Also see';
+    box.appendChild(h);
+    tabs.filter(t => t.dataset.tv !== panel.dataset.tvPanel).forEach(t => {
+      const b = document.createElement('button'); b.type = 'button';
+      const l = document.createElement('i'); l.style.fontStyle = 'inherit'; l.setAttribute('data-i18n', KEYS[t.dataset.tv]); l.dataset.en = EN[t.dataset.tv]; l.textContent = t.textContent;
+      const ar = document.createElement('span'); ar.setAttribute('aria-hidden', 'true'); ar.textContent = '→';
+      b.append(l, ar);
+      b.addEventListener('click', () => { t.click(); const bar = t.parentNode; setTimeout(() => window.scrollTo({ top: bar.getBoundingClientRect().top + scrollY - 90, behavior: 'smooth' }), 30); });
+      box.appendChild(b);
+    });
+    panel.appendChild(box);
+  });
+})();
 </script>
 <style>
 .topics li { padding: 0 !important; }
@@ -3718,6 +3755,9 @@ html, body { margin: 0; }
   .doc-values .pillars.pillars p.dv-s { font-size: 14px !important; line-height: 1.55 !important; }
   .doc-values .label { margin-bottom: 14px !important; }
 }
+/* 2026-12-07: titles of 1 and 2 lines put the gold rules and short lines out of step ("cac o bi lech nhau"): reserve two lines, bottom-aligned */
+.doc-values .pillars.pillars h3 { display: flex !important; flex-direction: column; justify-content: flex-end; align-items: center; min-height: calc(2.5em + 25px); }
+@media (max-width: 860px) { .doc-values .pillars.pillars h3 { min-height: calc(2.5em + 20px); } }
 </style>
 <style>
 /* services: tighter rows */
@@ -3761,6 +3801,13 @@ html, body { margin: 0; }
 }
 .st-card .st-list { display: none !important; }
 .st-sum { margin: 0 0 16px; padding-top: 12px; border-top: 1px solid #f0e6d4; font-size: 14.5px; line-height: 1.6; color: #2c231d; }
+/* 2026-12-07: price per product in the Botox / Skin booster cards, small and quiet */
+.st-prices { margin: 0 0 18px; padding: 0; font-size: 13.5px; line-height: 1.5; color: #6b5a4a; }
+.st-prices > div { display: flex; align-items: baseline; gap: 10px; padding: 4px 0; }
+.st-prices > div::after { content: ""; order: 2; flex: 1 1 auto; min-width: 12px; border-bottom: 1px dotted rgba(138,106,38,.45); transform: translateY(-4px); }
+.st-prices dt { order: 1; margin: 0; color: #4a3d32; }
+.st-prices dd { order: 3; margin: 0; white-space: nowrap; color: #8a6a26; }
+.st-prices .st-pnote { margin: 4px 0 0; font-size: 12.5px; color: #9a8a78; }
 .st-tag { margin-bottom: 12px !important; }
 @media (max-width: 860px) {
   .st-card { padding: 22px 20px !important; }
