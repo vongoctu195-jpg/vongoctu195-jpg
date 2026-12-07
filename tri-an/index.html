@@ -1035,11 +1035,20 @@ window.W3F_KEY = '3ba7de39-e8b1-4c64-8551-74c7cd9840c2';
 window.sendForm = async (form, subject, body, replyTo) => {
   if (!window.W3F_KEY) throw new Error('no key');
   const bot = form && form.querySelector('[name="bot-field"]'); if (bot && bot.value) return;
-  const data = { access_key: window.W3F_KEY, subject: subject, from_name: 'drvongoctu.com', message: body };
-  if (replyTo && /@/.test(replyTo)) data.replyto = replyTo;
-  const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.success) throw new Error(j.message || r.status);
+  /* FormData body: a "simple" cross-site request, no preflight, so fewer browsers, networks and blockers stop it */
+  const fd = new FormData();
+  fd.append('access_key', window.W3F_KEY); fd.append('subject', subject); fd.append('from_name', 'drvongoctu.com'); fd.append('message', body);
+  if (replyTo && /@/.test(replyTo)) fd.append('replyto', replyTo);
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.success) throw new Error((j.message || 'HTTP ' + r.status));
+  } catch (err) {
+    /* say why on the page, small, so a screenshot tells what went wrong */
+    const fb = form && form.querySelector('.mail-fallback');
+    if (fb) { let s = fb.querySelector('.mf-err'); if (!s) { s = document.createElement('small'); s.className = 'mf-err'; s.style.cssText = 'display:block;margin-top:10px;font-size:11px;color:#8a7a6a'; fb.append(s); } s.textContent = '(' + String(err && err.message || err).slice(0, 120) + ')'; }
+    throw err;
+  }
 };
 </script><script>
 (() => {
