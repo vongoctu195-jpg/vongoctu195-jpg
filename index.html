@@ -2449,7 +2449,7 @@ body.menu-open .zalo { display: none !important; }
 .eb-fig + .eb-quote { padding-top: 0; }
 /* 2026-12-08: on computers the article photo sits beside its title instead of stretching 1,000px+ tall ("phải lướt nhiều quá") */
 @media (min-width: 861px) {
-  .eb:has(> .eb-fig) { display: grid !important; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .eb:not([hidden]):has(> .eb-fig) { display: grid !important; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
   .eb:has(> .eb-fig) > * { grid-column: 1 / -1; min-width: 0; }
   .eb > :is(.eb-hero, .eb-intro):has(+ .eb-fig) { grid-column: 1; display: flex; flex-direction: column; justify-content: center; }
   .eb > .eb-hero:has(+ .eb-fig) { padding-left: clamp(32px, 5vw, 96px); padding-right: 16px; }
