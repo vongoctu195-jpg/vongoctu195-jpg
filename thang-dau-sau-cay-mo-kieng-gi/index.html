@@ -3396,17 +3396,14 @@ body.menu-open .zalo { display: none !important; }
 .eb-intro + .eb-intro { padding-top: 0; }
 .eb-intro + .eb-fig { padding-top: clamp(40px, 6vw, 72px); }
 .eb-fig + .eb-quote { padding-top: 0; }
-/* 2026-12-08: on computers the article photo sits beside its title instead of stretching 1,000px+ tall ("phải lướt nhiều quá") */
+/* 2026-12-08: on computers the article photo is decor: it fills the left half edge to edge, the title sits on the right
+   (user's reference: Tonnard's treatment pages; "ảnh minh họa 1 phần, 1 phần làm decor"). Keep :not([hidden]): the router hides other articles. */
 @media (min-width: 861px) {
-  .eb:not([hidden]):has(> .eb-fig) { display: grid !important; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .eb:not([hidden]):has(> .eb-fig) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: row dense; }
   .eb:has(> .eb-fig) > * { grid-column: 1 / -1; min-width: 0; }
-  .eb > :is(.eb-hero, .eb-intro):has(+ .eb-fig) { grid-column: 1; display: flex; flex-direction: column; justify-content: center; }
-  .eb > .eb-hero:has(+ .eb-fig) { padding-left: clamp(32px, 5vw, 96px); padding-right: 16px; }
-  .eb > .eb-intro:has(+ .eb-fig) { padding-left: clamp(32px, 5vw, 96px); padding-right: 24px; }
-  .eb > :is(.eb-hero, .eb-intro) + .eb-fig { grid-column: 2; max-width: none; margin: 0; padding: clamp(40px, 5vw, 72px) clamp(32px, 5vw, 96px) clamp(40px, 5vw, 72px) 16px !important; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-  .eb > :is(.eb-hero, .eb-intro) + .eb-fig figcaption { text-align: center; }
-  .eb > .eb-intro + .eb-fig { background: var(--eb-sand); }
-  .eb-fig img { width: auto; max-width: 100%; max-height: min(72vh, 600px); margin: 0 auto; object-fit: contain; }
+  .eb > :is(.eb-hero, .eb-intro):has(+ .eb-fig) { grid-column: 2; display: flex; flex-direction: column; justify-content: center; padding-left: clamp(40px, 6vw, 110px); padding-right: clamp(40px, 6vw, 110px); }
+  .eb > :is(.eb-hero, .eb-intro) + .eb-fig { grid-column: 1; position: relative; max-width: none; margin: 0; padding: 0 !important; min-height: min(78vh, 720px); overflow: hidden; }
+  .eb > :is(.eb-hero, .eb-intro) + .eb-fig img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: center 30%; }
 }
 
 .eb-pfig { margin: 6px 0 22px; }
