@@ -3889,6 +3889,12 @@ html, body { margin: 0; }
 /* 2026-12-07: in dark mode the note turns dark, so the four links need light ink (user: "chu bi mo") */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .regen-note .topics a { color: #f1e8dc !important; } }
 :root[data-theme="dark"] .regen-note .topics a { color: #f1e8dc !important; }
+/* 2026-12-08: on computers the booking link is a slim vertical tab on the right edge (like the reference the user liked), not a floating pill that covers content */
+@media (min-width: 861px) {
+  .bar { display: none !important; }
+  .side { display: block !important; right: 0 !important; padding: 22px 11px !important; background: #2c231d !important; color: #f3ead8 !important; box-shadow: none !important; font: 500 10.5px/1 var(--sans) !important; letter-spacing: .26em !important; border-radius: 0 4px 4px 0; transition: background .25s, padding .25s; }
+  .side:hover, .side:focus-visible { background: #8a6a26 !important; color: #fff !important; padding-right: 15px !important; }
+}
 @media (max-width: 700px) {
   .regen-note .topics a { font-size: 20px !important; }
   .regen-note .topics li:not(:last-child)::after { margin: 0 12px 4px !important; }
