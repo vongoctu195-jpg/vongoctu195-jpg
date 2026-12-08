@@ -765,7 +765,7 @@ body::after { opacity: .035; }
   <div class="hero-body" id="top">
     <p class="crumb"><span data-i18n="cr1">Trang chủ</span> · <span data-i18n="cr2">Giới thiệu</span> · Dr Võ Ngọc Tú</p>
     <p class="label" data-i18n="hero_label">Trẻ hoá gương mặt &amp; Phẫu thuật tái tạo</p>
-    <h1><span><small class="h1-pre" data-i18n="h1_pre">BS</small> Võ Ngọc Tú</span></h1>
+    <h1><span><small class="h1-pre" data-i18n="h1_pre">BS</small>Võ Ngọc Tú</span></h1>
     <p class="sub" data-i18n="h1tag">Tái tạo thanh xuân, vẹn nguyên là bạn.</p>
     <p class="hero-lead" data-i18n="hero_lead">Phẫu thuật trẻ hoá gương mặt tự nhiên tại TP. Hồ Chí Minh: căng da mặt, trẻ hoá vùng mắt và cấy mỡ tự thân.</p>
     <div class="hero-ctas"><a class="circle-link" href="#book"><span class="c" aria-hidden="true">→</span><span data-i18n="cta">Đặt lịch tư vấn</span></a><a class="hero-alt" href="#treatments" data-i18n="cn_find">Bạn đang băn khoăn điều gì?</a><a class="hero-search" href="#tim-kiem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="tk_btn">Tìm kiếm</span></a></div>
@@ -2168,8 +2168,10 @@ body { font-family: var(--sans); font-size: 16px; font-weight: 400; }
 .hero h1::after { display: none !important; }
 .hero .label { margin: 0 0 18px !important; color: #e8dcc0 !important; }
 .hero h1 { margin: 0 0 34px !important; }
-.hero h1 .h1-pre { font-size: .52em; font-style: italic !important; font-weight: 400; text-transform: none; letter-spacing: .02em; color: #c9a24a !important; margin-right: .12em; }
+.hero h1 .h1-pre { font-size: .52em; font-style: italic !important; font-weight: 400; text-transform: none; letter-spacing: .02em; color: #c9a24a !important; margin-right: .4em; }
 @media (min-width: 861px) { .hero h1 > span { white-space: nowrap; } .hero h1 { letter-spacing: .035em !important; } }
+/* 2026-12-08: phones centre the name itself on the axis (gold rule, slogan); BS hangs in the left margin ("bi lech") */
+@media (max-width: 860px) { .hero h1 > span { position: relative; display: inline-block; align-self: center; width: auto !important; } .hero h1 .h1-pre { position: absolute; right: 100%; bottom: .2em; margin-right: .5em; line-height: 1; } }
 @media (max-width: 860px) { .hero h1 > span { white-space: nowrap; } .hero h1 { font-size: clamp(28px, 10.8vw, 54px) !important; letter-spacing: .04em !important; } }
 .hero .sub { position: relative; padding-left: 26px; margin: 0 0 46px !important; background: none !important; -webkit-text-fill-color: currentColor !important; color: #e3c47c !important; }
 .hero .sub::before { content: ""; position: absolute; left: 0; top: .12em; bottom: .12em; width: 2px; background: linear-gradient(180deg, #f0d896, #c9a24a); transform-origin: top; }
@@ -3899,8 +3901,8 @@ html, body { margin: 0; }
 /* 2026-12-08: on computers the booking link is a slim vertical tab on the right edge (like the reference the user liked), not a floating pill that covers content */
 @media (min-width: 861px) {
   .bar { display: none !important; }
-  .side { display: block !important; right: 0 !important; padding: 22px 11px !important; background: #2c231d !important; color: #f3ead8 !important; box-shadow: none !important; font: 500 10.5px/1 var(--sans) !important; letter-spacing: .26em !important; border-radius: 0 4px 4px 0; transition: background .25s, padding .25s; }
-  .side:hover, .side:focus-visible { background: #8a6a26 !important; color: #fff !important; padding-right: 15px !important; }
+  .side { display: block !important; right: 0 !important; padding: 26px 13px 26px 12px !important; background: linear-gradient(90deg, #a8822f, #c9a24a) !important; color: #fffaf0 !important; box-shadow: 0 6px 22px -6px rgba(90,64,20,.45), inset 0 0 0 1px rgba(255,240,210,.25) !important; font: 500 10.5px/1 var(--sans) !important; letter-spacing: .28em !important; border-radius: 0 16px 16px 0; transition: background .3s, padding .3s, box-shadow .3s; }
+  .side:hover, .side:focus-visible { background: linear-gradient(90deg, #2c231d, #3d3027) !important; color: #f3dfae !important; padding-right: 17px !important; box-shadow: 0 8px 26px -6px rgba(44,35,29,.5) !important; }
 }
 @media (max-width: 700px) {
   .regen-note .topics a { font-size: 20px !important; }
