@@ -2451,7 +2451,15 @@ body.menu-open .nav#site-menu a:nth-child(4) { transition-delay: .18s; } body.me
 .tv-wrap .tv-tabs button[role="tab"][aria-selected="true"] { color: #1f1915 !important; }
 .tv-tabs button::before { content: "0" counter(tvt); display: block; margin-bottom: 6px; font: 500 10.5px/1 var(--sans); font-style: normal; letter-spacing: .22em; color: #b8913a; }
 .tv-tabs button[aria-selected="true"] { color: #1f1915 !important; }
+/* 2026-12-08: on phones long EN tab names wrap instead of widening the panel past the screen ("bi cat mat chu") */
+@media (max-width: 860px) {
+  .tv-wrap, .tv-panel { min-width: 0 !important; max-width: 100%; }
+  .tv-wrap .tv-tabs { align-items: flex-end; gap: 8px !important; }
+  .tv-wrap .tv-tabs button[role="tab"] { flex: 1 1 0 !important; min-width: 0 !important; white-space: normal !important; text-wrap: balance; line-height: 1.15 !important; }
+}
+@media (max-width: 360px) { .tv-wrap .tv-tabs { gap: 4px !important; } .tv-wrap .tv-tabs button[role="tab"] { font-size: 14.5px !important; padding-inline: 0 !important; } }
 @media (min-width: 861px) { .tv-wrap .tv-tabs button[role="tab"] { white-space: nowrap; font-size: clamp(19px, 1.75vw, 28px) !important; padding-inline: 6px !important; } }
+@media (min-width: 861px) { html[lang="en"] .tv-wrap .tv-tabs button[role="tab"] { font-size: clamp(16px, 1.4vw, 22px) !important; } }
 .tv-next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(31,25,21,.14); }
 .tv-next-h { font: 500 10.5px/1.6 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #8a6a26; }
 .tv-next button { background: none; border: 0; padding: 4px 0; cursor: pointer; font: italic 400 22px/1.2 var(--serif); color: #1f1915; border-bottom: 1px solid #b8913a; }
