@@ -1072,6 +1072,9 @@ window.sendForm = async (form, subject, body, replyTo) => {
   // { s: 5, name: 'Chị H., 52 tuổi', svc: 'face', date: '10/2026', text: '...', reply: { vi: '...', en: '...' } }
   // svc: face | eye | fat | ns | other. Escape apostrophes as \' inside the quotes.
   const REVIEWS = [
+    { s: 5, name: 'Mây', svc: 'ns', date: '2025', text: {
+      vi: 'Mình đã được Bs Tú tư vấn và giải đáp nhiều thắc mắc về làm đẹp. Từ đó, mình biết đến cũng như an tâm thực hiện các thủ thuật làm đẹp như tiêm meso, botox và peel da. Hiện nếp nhăn trán của mình đã bớt, da mặt cũng trộm vía hơn trước nhiều. Một điều nữa làm mình rất an tâm khi chọn Bs Tú là tay nghề vững, lựa chọn thuốc tốt, chăm sóc trước và sau thủ thuật có tâm.',
+      en: 'Dr Tú advised me and answered many of my questions about beauty care. That is how I came to know about treatments such as meso, Botox and skin peels, and felt at ease having them. The lines on my forehead have softened, and my skin is much better than before, touch wood. Another thing that reassures me about choosing Dr Tú is her steady hand, her choice of good products, and the care she takes before and after each treatment.' } },
     { s: 5, name: 'Chocopie', svc: 'ns', date: '2024', text: {
       vi: 'Mình cũng là một bác sĩ, bạn học của bác sĩ Tú, được bs Tú tư vấn làm đẹp, tiêm botox, meso một thời gian, nay mặt mình thon gọn hơn, da đỡ nhăn nheo, sáng đẹp. Giờ mình tự tin với ngoại hình hiện tại. Cảm giác như những thứ xung quanh cũng tốt đẹp hơn. Nên mình luôn tin tưởng vào tay nghề và sự tận tâm của bs Tú. Hẹn sẽ đi theo bs Tú dài dài ^_^',
       en: 'I am a doctor too, and Dr Tú\'s former classmate. She advised me on my beauty care, and after a period of Botox and meso my face is slimmer, my skin less wrinkled and brighter. I feel confident in how I look now, and somehow everything around me feels better too. That is why I always trust Dr Tú\'s skill and dedication. I will be sticking with her for a long time ^_^' } }
@@ -2470,7 +2473,7 @@ body.menu-open .nav#site-menu a:nth-child(4) { transition-delay: .18s; } body.me
   const EN = { sig: 'Surgical procedures', reg: 'Regenerative medicine', sup: 'Non-surgical' };
   document.querySelectorAll('[data-tv-panel]').forEach(panel => {
     const box = document.createElement('div'); box.className = 'tv-next';
-    const h = document.createElement('span'); h.className = 'tv-next-h'; h.setAttribute('data-i18n', 'tv_next'); h.dataset.en = 'Also see'; h.textContent = window.VI && document.documentElement.lang === 'vi' && VI.tv_next || 'Also see';
+    const h = document.createElement('span'); h.className = 'tv-next-h'; h.setAttribute('data-i18n', 'tv_next'); h.dataset.en = 'Also see'; h.textContent = typeof VI !== 'undefined' && document.documentElement.lang === 'vi' && VI.tv_next || 'Also see';
     box.appendChild(h);
     tabs.filter(t => t.dataset.tv !== panel.dataset.tvPanel).forEach(t => {
       const b = document.createElement('button'); b.type = 'button';
@@ -3401,6 +3404,19 @@ body.menu-open .zalo { display: none !important; }
 .eb-art--l::before { content: ""; position: absolute; width: min(68%, 380px); aspect-ratio: 494 / 619; top: clamp(56px, 8vw, 120px); left: 50%; transform: translate(calc(-50% + 16px), 16px); border: 1px solid #c9a24a; }
 .eb-art--wide { padding: 0; display: block; }
 .eb-quote + .eb-art { padding-top: 0; }
+/* 2026-12-08: closing quote and artwork share one frame (user: "ở trong 1 khung, không rời rạc") */
+.eb-duo { padding: clamp(48px, 7vw, 96px) 20px; background: var(--eb-cream); }
+.eb-duo-in { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(28px, 5vw, 72px); padding: clamp(18px, 2.6vw, 36px); background: #fffdf9; box-shadow: 0 0 0 1px rgba(156,124,79,.4), 0 24px 56px -30px rgba(60,40,20,.35); }
+.eb-duo-art { margin: 0; }
+.eb-duo-art img { display: block; width: 100%; height: auto; }
+.eb-duo .mt-pull { margin: 0; padding-right: clamp(0px, 3vw, 40px); }
+.eb-duo .mt-pull p { font-size: clamp(26px, 2.8vw, 38px); }
+@media (max-width: 860px) {
+  .eb-duo-in { grid-template-columns: 1fr; gap: 26px; padding: 14px 14px 30px; }
+  .eb-duo .mt-pull { padding: 0 8px; }
+  .eb-duo .mt-pull p { font-size: 25px; }
+}
+
 .eb-art--wide img { width: 100%; max-height: 70vh; object-fit: cover; }
 
 /* 2026-12-08: on computers the article photo is decor: it fills the left half edge to edge, the title sits on the right
