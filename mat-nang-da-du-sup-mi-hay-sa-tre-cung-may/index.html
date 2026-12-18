@@ -527,6 +527,7 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .rv-card blockquote { margin: 0; }
 .rv-card blockquote p { margin: 0; font: 400 19px/1.55 var(--serif); color: var(--ink); }
 .rv-who { margin: 12px 0 0; font-size: 13px; letter-spacing: .08em; color: var(--ink); }
+.rv-tr { margin: 4px 0 0; font: italic 12px/1.4 var(--serif); color: var(--soft); }
 .rv-reply { margin: 14px 0 0; padding: 10px 0 0 14px; border-left: 1px solid var(--gold); font-size: 14px; color: var(--soft); }
 .rv-reply b { display: block; font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
 .rv-reply p { margin: 0; }
@@ -1099,7 +1100,7 @@ window.sendForm = async (form, subject, body, replyTo) => {
     }
     if (list) list.innerHTML = REVIEWS.slice(0, open ? n : 3).map(r =>
       '<article class="rv-card"><p class="rv-meta"><span class="rv-st" role="img" aria-label="' + r.s + '/5">' + stars(r.s) + '</span> · ' + esc((SVC[r.svc] || SVC.other)[L]) + (r.date ? ' · ' + esc(r.date) : '') + '</p>' +
-      '<blockquote><p>' + esc(typeof r.text === 'object' ? (r.text[vi ? 'vi' : 'en'] || r.text.vi) : r.text) + '</p></blockquote><p class="rv-who">' + esc(r.name) + '</p>' +
+      '<blockquote><p>' + esc(typeof r.text === 'object' ? (r.text[vi ? 'vi' : 'en'] || r.text.vi) : r.text) + '</p></blockquote><p class="rv-who">' + esc(r.name) + '</p>' + (!vi && typeof r.text === 'object' && r.text.en && r.text.vi ? '<p class="rv-tr">Translated from Vietnamese</p>' : '') +
       (r.reply ? '<div class="rv-reply"><b>' + (vi ? 'Bác sĩ Tú phản hồi' : 'Dr Tú replies') + '</b><p>' + esc(r.reply[vi ? 'vi' : 'en'] || r.reply.vi || r.reply.en) + '</p></div>' : '') + '</article>').join('');
     if (more) { more.hidden = n <= 3; more.textContent = open ? (vi ? 'Thu gọn' : 'Show fewer') : (vi ? 'Xem thêm đánh giá' : 'Show more reviews'); }
   }
