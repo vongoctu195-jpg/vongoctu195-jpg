@@ -1122,6 +1122,8 @@ window.sendForm = async (form, subject, body, replyTo) => {
   }
   if (more) more.addEventListener('click', () => { open = !open; render(); });
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(render)));
+  // EN text loads asynchronously on the built site, so redraw when <html lang> actually changes.
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   document.addEventListener('DOMContentLoaded', render); render();
 
   const fm = document.getElementById('rv-form'); if (!fm) return;
