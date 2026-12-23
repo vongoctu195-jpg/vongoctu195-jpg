@@ -3416,6 +3416,9 @@ body.menu-open .zalo { display: none !important; }
   .eb:not([hidden]):has(> .eb-fig) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: row dense; }
   .eb:has(> .eb-fig) > * { grid-column: 1 / -1; min-width: 0; }
   .eb > :is(.eb-hero, .eb-intro):has(+ .eb-fig) { grid-column: 2; display: flex; flex-direction: column; justify-content: center; padding-left: clamp(40px, 6vw, 110px); padding-right: clamp(40px, 6vw, 110px); }
+  /* EN: one 14-letter word was wider than the half column and pushed the page sideways */
+  html[lang="en"] #duoc-my-pham-la-gi > .eb-hero { max-width: min(920px, 100%); }
+  html[lang="en"] #duoc-my-pham-la-gi .eb-h { font-size: clamp(32px, 3.7vw, 60px); }
   .eb > :is(.eb-hero, .eb-intro) + .eb-fig { grid-column: 1; position: relative; max-width: none; margin: 0; padding: 0 !important; min-height: min(78vh, 720px); overflow: hidden; }
   .eb > :is(.eb-hero, .eb-intro) + .eb-fig img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: center 30%; }
 }
