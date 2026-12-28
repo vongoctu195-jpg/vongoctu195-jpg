@@ -893,6 +893,24 @@ body::after { opacity: .035; }
   };
   const BOOK_HREF = '#book';
   const cache = {};
+  // text of an element, with the pauses the layout shows: separate labels must not run together ("Mí dưới31 triệu")
+  const tidy = t => t.replace(/\s+/g, ' ').replace(/ ([,.;:!?…])/g, '$1').trim();
+  function read(el, sep) {
+    const kids = [...el.childNodes].filter(n => n.nodeType === 1 || (n.nodeType === 3 && n.data.trim()));
+    const labels = kids.length > 1 && kids.every(n => n.nodeType === 1);
+    let t = '';
+    el.childNodes.forEach(n => {
+      if (n.nodeType === 3) { t += n.data; return; }
+      if (n.nodeType !== 1 || /^(SVG|STYLE|SCRIPT)$/i.test(n.tagName)) return;
+      if (n.tagName === 'BR') { t += ' '; return; }
+      const x = read(n, sep); if (!x) return;
+      const apart = labels || /^(P|DIV|UL|OL|LI|SMALL)$/.test(n.tagName);
+      if (apart && t.trim()) t = t.trimEnd() + (sep === ' ' || /[.,;:!?…→]$/.test(t.trim()) ? ' ' : n.tagName === 'B' || (n.previousElementSibling && /^(B|H[1-6])$/.test(n.previousElementSibling.tagName)) ? ': ' : ', ');
+      t += x;
+    });
+    return tidy(t);
+  }
+  const stop = t => /[.!?…:]["”’)]*$/.test(t) ? t : t + '.';
   function index() {
     const l = L(); if (cache[l]) return cache[l];
     const firstOf = {}, items = [];
@@ -900,20 +918,25 @@ body::after { opacity: .035; }
     document.querySelectorAll('[data-sec][id]').forEach(sec => {
       const k = sec.dataset.sec; if (k === 'home' || sec.id === 'share-more' || sec.tagName === 'HEADER') return;
       const h = sec.querySelector('h1, h2, h3'); if (!h) return;
-      const title = h.textContent.replace(/\s+/g, ' ').trim();
+      const title = read(h, ' ');
       const head = firstOf[k], hh = head && head.querySelector('h1, h2');
-      const crumb = head && head !== sec && hh ? hh.textContent.replace(/\s+/g, ' ').trim() : '';
-      const body = [...sec.querySelectorAll('p:not(.label), li, dd')].map(e => e.textContent).join(' ');
-      const text = (body || sec.textContent).replace(/\s+/g, ' ').trim();
+      const crumb = head && head !== sec && hh ? read(hh, ' ') : '';
+      const body = [...sec.querySelectorAll('p:not(.label), li, dd')].filter(e => !e.closest('.kb-refs, .svc-read, .svc-rel, .eb-end, nav') && !/^\s*←/.test(e.textContent) && !e.parentElement.closest('p, li, dd')).map(e => read(e)).filter(Boolean).map(stop).join(' ');
+      const text = body || read(sec);
+      const cost = /-cost$/.test(sec.id), rows = !cost ? [] : [...sec.querySelectorAll('.svc-prices li')].map(li => [...li.children].map(c => read(c)));
+      const fee = sec.querySelector('.svc-price'), inc = sec.querySelector('.svc-inc');
+      const note = !cost ? '' : rows.length ? (inc ? read(inc) : '') : fee ? read(fee) : '';
       const isHead = head === sec;
-      items.push({ id: sec.id, k, title, crumb, text, isHead, nt: norm(title), ns: norm(SYN[sec.id] || ''), nb: norm(text + ' ' + crumb + ' ' + (SYN[sec.id] || (isHead ? (SYN[k] || '') : ''))) });
+      items.push({ id: sec.id, k, title, crumb, text, rows, note, isHead, nt: norm(title), ns: norm(SYN[sec.id] || ''), nb: norm(text + ' ' + crumb + ' ' + (SYN[sec.id] || (isHead ? (SYN[k] || '') : ''))) });
     });
     return (cache[l] = items);
   }
   function snippet(text, words) {
-    const parts = text.match(/[^.!?:]+[.!?:]?/g) || [text];
-    const hit = parts.find(p => words.some(w => norm(p).includes(w))) || parts[0] || '';
-    return hit.length > 150 ? hit.slice(0, 147).replace(/\s+\S*$/, '') + '…' : hit;
+    const parts = text.replace(/([.!?…]["”’)]*)\s+/g, (m, end, at, all) => /(?:^|[\s.(])(?:Dr|Prof|BS|TS|GS|PGS|ThS|vs|al)$/.test(all.slice(0, at)) ? m : end + '\n').split('\n').filter(Boolean);
+    const i = Math.max(0, parts.findIndex(p => words.some(w => norm(p).includes(w))));
+    let hit = parts[i] || '';
+    if (hit.length < 60 && parts[i + 1] && hit.length + parts[i + 1].length < 165) hit += ' ' + parts[i + 1];
+    return hit.length > 170 ? hit.slice(0, 167).replace(/\s+\S*$/, '').replace(/[\s,;:.·(]+$/, '') + '…' : hit;
   }
   function search(raw) {
     const nq = norm(raw); clr.hidden = !raw;
@@ -937,7 +960,7 @@ body::after { opacity: .035; }
     if (words.length > 1 && phrase.length) { res.length = 0; res.push(...phrase); }
     res.sort((a, b) => b.sc - a.sc);
     const per = {}, shown = [];
-    for (const r of res) { per[r.it.k] = (per[r.it.k] || 0) + 1; if (per[r.it.k] <= 2) shown.push(r.it); if (shown.length >= 6) break; }
+    for (const r of res) { per[r.it.k] = (per[r.it.k] || 0) + 1; if (per[r.it.k] <= 2) shown.push(r.it); if (shown.length >= (shown.some(x => /-cost$/.test(x.id)) ? 9 : 6)) break; }
     const t = T[L()];
     if (!shown.length) {
       const p = document.createElement('p'); p.className = 'tk-empty'; p.append(t.none + ' ');
@@ -947,7 +970,9 @@ body::after { opacity: .035; }
       const a = document.createElement('a'); a.className = 'tk-item'; a.href = '#' + it.id;
       if (it.crumb) { const c = document.createElement('span'); c.className = 'tk-crumb'; c.textContent = it.crumb; a.append(c); }
       const h = document.createElement('span'); h.className = 'tk-t'; h.textContent = it.title; a.append(h);
-      const sn = document.createElement('span'); sn.className = 'tk-s'; sn.textContent = snippet(it.text, words); a.append(sn);
+      const sn = document.createElement('span'); sn.className = 'tk-s';
+      it.rows.forEach(([n, v]) => { const row = document.createElement('span'), b = document.createElement('b'); row.className = 'tk-row'; row.append(n + ' '); b.textContent = v || ''; row.append(b); a.append(row); });
+      sn.textContent = it.note || snippet(it.text, words); a.append(sn);
       out.append(a);
     }
   }
@@ -959,7 +984,8 @@ body::after { opacity: .035; }
   let tm; q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => search(q.value), 120); });
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); q.blur(); const first = out.querySelector('a'); if (first) first.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } });
   clr.addEventListener('click', () => { q.value = ''; search(''); q.focus(); });
-  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  // lang is set again once the English text has loaded, so read the page afresh each time
+  new MutationObserver(() => { delete cache.vi; delete cache.en; paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href="#tim-kiem"]'); if (a) setTimeout(() => q.focus({ preventScroll: true }), 450); });
   paint();
 })();
@@ -4066,6 +4092,10 @@ html body #book .book-card { background: #fff; border-color: #e2d8c9; }
 html body #book .book-card .submit { background: #1c1714 !important; border-color: #1c1714 !important; color: #fff !important; }
 html body #book .book-card .submit:hover { background: #7d5d16 !important; border-color: #7d5d16 !important; color: #fff !important; }
 html body #book .cred-link { color: #7d5d16; }
+/* search results: prices on their own lines */
+.tk-item .tk-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid #ece3d5; font: 400 15px/1.45 var(--sans); color: #4a4038; }
+.tk-item .tk-row b { flex: none; font-weight: 500; color: #1c1714; white-space: nowrap; }
+.tk-item .tk-row + .tk-s { display: block; margin-top: 10px; }
 </style>
 </body>
 </html>
