@@ -4098,6 +4098,15 @@ html body #book .cred-link { color: #7d5d16; }
 .tk-item .tk-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid #ece3d5; font: 400 15px/1.45 var(--sans); color: #4a4038; }
 .tk-item .tk-row b { flex: none; font-weight: 500; color: #1c1714; white-space: nowrap; }
 .tk-item .tk-row + .tk-s { display: block; margin-top: 10px; }
+/* 2026-12-28: computers, one continuous opening: the wall behind her melts into the white ground (user chose "kiểu 1"), no hard split */
+@media (min-width: 861px) {
+  html body header.hero .hero-photo { left: 22% !important; }
+  html body header.hero .hero-photo img { object-position: 50% 0 !important; -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.35) 10%, rgba(0,0,0,.85) 20%, #000 28%) !important; mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.35) 10%, rgba(0,0,0,.85) 20%, #000 28%) !important; }
+}
+@media (min-width: 861px) and (max-aspect-ratio: 17/10) { html body header.hero .hero-photo { left: 27% !important; } }
+@media (min-width: 861px) and (max-width: 1180px), (min-width: 861px) and (max-aspect-ratio: 3/2) {
+  html body header.hero .hero-photo { left: 35% !important; }
+}
 </style>
 </body>
 </html>
